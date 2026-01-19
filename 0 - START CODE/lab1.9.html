@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #task-container {
+            text-align: left;
+            margin-top: 20px;
+        }
+        .task {
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 18px;
+            border-left: 4px solid;
+            background-color: #f8f9fa;
+        }
+        .task.urgent {
+            color: red;
+            border-left-color: red;
+            background-color: #ffe6e6;
+            font-weight: bold;
+        }
+        .task.normal {
+            color: black;
+            border-left-color: #28a745;
+            background-color: #e6f7e6;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        .urgent-color {
+            background-color: red;
+        }
+        .normal-color {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="task-container"></div>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color urgent-color"></div>
+                <span>Urgent</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color normal-color"></div>
+                <span>Normal</span>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let tasks = [
+            { title: "Do Homework", isUrgent: true },
+            { title: "Wash dishes", isUrgent: false },
+            { title: "Submit assignment", isUrgent: true },
+            { title: "Read a book", isUrgent: false },
+            { title: "Fix bug in code", isUrgent: true }
+        ];
+
+        const taskContainer = document.querySelector('#task-container');
+
+        function renderTasks() {
+            taskContainer.innerHTML = '';
+
+            for (let i = 0; i < tasks.length; i++) {
+                const taskDiv = document.createElement('div');
+                taskDiv.className = 'task';
+                taskDiv.textContent = tasks[i].title;
+
+                if (tasks[i].isUrgent) {
+                    taskDiv.classList.add('urgent');
+                } else {
+                    taskDiv.classList.add('normal');
+                }
+                
+                taskContainer.appendChild(taskDiv);
+            }
+        }
+
+        renderTasks();
+</script>
+</html>

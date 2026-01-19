@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.10 - The Search Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            background-color: #f0f0f0;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            text-align: center;
+            padding: 40px;
+            max-width: 400px;
+        }
+        input {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            width: 300px;
+        }
+        #item-list {
+            list-style: none;
+            padding: 0;
+        }
+        #item-list li {
+            background: #667eea;
+            color: white;
+            padding: 12px 20px;
+            margin: 8px 0;
+        }
+        .no-results {
+            color: #999;
+            font-style: italic;
+        }
+        .item-count {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Search</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Type to search...">
+        </div>
+        <div class="item-count" id="itemCount"></div>
+        <ul id="item-list"></ul>
+    </div>
+
+    <script>
+        let items = ["Book", "Pen", "Pencil", "Paper", "Backpack", "Notebook", "Eraser", "Ruler", "Marker", "Highlighter"];
+
+        const itemList = document.querySelector('#item-list');
+        const searchInput = document.querySelector('#searchInput');
+        const itemCount = document.querySelector('#itemCount');
+
+        function render(filterText) {
+            itemList.innerHTML = '';
+            const filter = filterText.toLowerCase();
+            
+            const filteredItems = items.filter(function(item) {
+                return item.toLowerCase().includes(filter);
+            });
+            
+            itemCount.textContent = `Showing ${filteredItems.length} of ${items.length} items`;
+            
+            if (filteredItems.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.textContent = 'No items found';
+                itemList.appendChild(noResults);
+            } else {
+                for (let i = 0; i < filteredItems.length; i++) {
+                    const li = document.createElement('li');
+                    li.textContent = filteredItems[i];
+                    itemList.appendChild(li);
+                }
+            }
+        }
+
+        searchInput.addEventListener('input', function() {
+            render(searchInput.value);
+        });
+
+        render('');
+    </script>
+</body>
+</html>

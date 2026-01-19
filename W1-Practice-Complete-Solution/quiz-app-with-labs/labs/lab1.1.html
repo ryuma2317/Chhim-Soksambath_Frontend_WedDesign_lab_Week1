@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.1 - The Selector Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title">Hello World</h1>
+        <button id="changeBtn">Click Me</button>
+    </div>
+
+    <script>
+        // Lab 1.1: The Selector Check
+        // Todo:
+        // 1. Select the h1 and the button using JavaScript.
+        // 2. Add a click event listener to the button.
+        // 3. When clicked, change the text of the h1 to "Javascript is fun!".
+
+        // Solution:
+        const h1 = document.querySelector('#title');
+        const button = document.querySelector('#changeBtn');
+
+        button.addEventListener('click', function() {
+            h1.textContent = 'Javascript is fun!';
+        });
+    </script>
+</body>
+</html>

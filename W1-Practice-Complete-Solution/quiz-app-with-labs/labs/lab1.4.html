@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.4 - The Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #counter-view {
+            font-size: 72px;
+            font-weight: bold;
+            color: #007bff;
+            margin: 30px 0;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Counter App</h2>
+        <div id="counter-view">0</div>
+        <button id="incrementBtn">Increment</button>
+    </div>
+
+    <script>
+        // Lab 1.4: The Counter (Data Driven)
+        // Todo:
+        // 1. Create a Javascript variable let count = 0; (This is your Data).
+        // 2. Create a function render() that updates counter-view with the value of count.
+        // 3. When the button is clicked:
+        //    - Update the variable (count++).
+        //    - Call render() to update the UI.
+        //    - Do NOT change the DOM directly inside the event listener.
+
+        // Solution:
+        
+        // DATA
+        let count = 0;
+
+        // DOM
+        const counterView = document.querySelector('#counter-view');
+        const incrementBtn = document.querySelector('#incrementBtn');
+
+        // RENDER FUNCTION
+        function render() {
+            counterView.textContent = count;
+        }
+
+        // EVENT LISTENER
+        incrementBtn.addEventListener('click', function() {
+            count++;  // Update data
+            render(); // Update view
+        });
+
+        // Initialize
+        render();
+    </script>
+</body>
+</html>

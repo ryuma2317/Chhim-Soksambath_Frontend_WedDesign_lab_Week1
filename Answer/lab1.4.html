@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2 id="counter-view">0</h2>
+        <button id="inc-btn">+1</button>
+    </div>
+</body>
+
+<script>
+    let count = 0;
+    const counterView = document.getElementById('counter-view');
+    const incBtn = document.getElementById('inc-btn');
+
+    function render(){
+        counterView.textContent = count;
+    }
+
+    incBtn.addEventListener('click', function(){
+        count++;
+        render();
+
+    })
+    render();
+</script>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-title">Hello World</h1>
+        <button id="change-btn">Change title</button>
+    </div>
+</body>
+
+<script>
+    const h1 = document.querySelector('#main-title');
+    const button = document.querySelector('#change-btn');
+    button.addEventListener('click', function(){
+        h1.textContent = 'Javascript is fun!';
+    });
+    </script>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.7 - Rendering a List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 300px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #fruit-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        #fruit-list li {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🍎 Fruit List</h2>
+        <ul id="fruit-list"></ul>
+    </div>
+
+    <script>
+        // Lab 1.7: Rendering a List (Static)
+        // Todo:
+        // 1. Start with this data: let fruits = ["Apple", "Banana", "Orange", "Mango"];
+        // 2. Write a function renderFruits() that:
+        //    - Clears the current innerHTML of fruit-list.
+        //    - Loops through the fruits array.
+        //    - For each fruit, creates an <li> element.
+        //    - Appends the <li> to the <ul>.
+        // 3. Call the function once at the start to display the list.
+
+        // Solution:
+        
+        // DATA
+        let fruits = ["Apple", "Banana", "Orange", "Mango"];
+
+        // DOM
+        const fruitList = document.querySelector('#fruit-list');
+
+        // RENDER FUNCTION
+        function renderFruits() {
+            // Clear current list
+            fruitList.innerHTML = '';
+            
+            // Loop through fruits and create list items
+            for (let i = 0; i < fruits.length; i++) {
+                const li = document.createElement('li');
+                li.textContent = fruits[i];
+                fruitList.appendChild(li);
+            }
+        }
+
+        // Initialize - display the list
+        renderFruits();
+    </script>
+</body>
+</html>

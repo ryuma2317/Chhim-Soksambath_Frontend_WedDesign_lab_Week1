@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.9 - Smart List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 400px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #task-container {
+            text-align: left;
+            margin-top: 20px;
+        }
+        .task {
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 18px;
+            border-left: 4px solid;
+            background-color: #f8f9fa;
+        }
+        .task.urgent {
+            color: red;
+            border-left-color: red;
+            background-color: #ffe6e6;
+            font-weight: bold;
+        }
+        .task.normal {
+            color: black;
+            border-left-color: #28a745;
+            background-color: #e6f7e6;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        .urgent-color {
+            background-color: red;
+        }
+        .normal-color {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 Task Manager</h2>
+        <div id="task-container"></div>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color urgent-color"></div>
+                <span>Urgent</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color normal-color"></div>
+                <span>Normal</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lab 1.9: Smart List (Objects + Style)
+        // Task:
+        // 1. Data: let tasks = [{ title: "Do Homework", isUrgent: true }, ...]
+        // 2. Create a renderTasks() function.
+        // 3. Loop through tasks and create <div> elements for each.
+        // 4. Logic: If isUrgent is true, set the text color to red. If false, set it to black.
+        // 5. Append them to the container.
+
+        // Solution:
+        
+        // DATA
+        let tasks = [
+            { title: "Do Homework", isUrgent: true },
+            { title: "Wash dishes", isUrgent: false },
+            { title: "Submit assignment", isUrgent: true },
+            { title: "Read a book", isUrgent: false },
+            { title: "Fix bug in code", isUrgent: true }
+        ];
+
+        // DOM
+        const taskContainer = document.querySelector('#task-container');
+
+        // RENDER FUNCTION
+        function renderTasks() {
+            // Clear current tasks
+            taskContainer.innerHTML = '';
+            
+            // Loop through tasks and create div elements
+            for (let i = 0; i < tasks.length; i++) {
+                const taskDiv = document.createElement('div');
+                taskDiv.className = 'task';
+                taskDiv.textContent = tasks[i].title;
+                
+                // Apply styling based on urgency
+                if (tasks[i].isUrgent) {
+                    taskDiv.classList.add('urgent');
+                } else {
+                    taskDiv.classList.add('normal');
+                }
+                
+                taskContainer.appendChild(taskDiv);
+            }
+        }
+
+        // Initialize - display tasks
+        renderTasks();
+    </script>
+</body>
+</html>

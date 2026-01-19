@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.6 - Simple Object Rendering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .user-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        #user-name {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        #user-role {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>User Profile</h2>
+        <div class="user-card">
+            <div id="user-name"></div>
+            <div id="user-role"></div>
+        </div>
+        <button id="promoteBtn">Promote to Admin</button>
+    </div>
+
+    <script>
+        // Lab 1.6: Simple Object Rendering
+        // Todo:
+        // 1. Create a data object: let user = { name: "Sok", role: "Student" };
+        // 2. Create a render() function that puts the user's name and role into the HTML elements.
+        // 3. When the "Promote" button is clicked:
+        //    - Change user.role to "Admin".
+        //    - Call render().
+
+        // Solution:
+        
+        // DATA
+        let user = { 
+            name: "Sok", 
+            role: "Student" 
+        };
+
+        // DOM
+        const userName = document.querySelector('#user-name');
+        const userRole = document.querySelector('#user-role');
+        const promoteBtn = document.querySelector('#promoteBtn');
+
+        // RENDER FUNCTION
+        function render() {
+            userName.textContent = user.name;
+            userRole.textContent = `Role: ${user.role}`;
+        }
+
+        // EVENT LISTENER
+        promoteBtn.addEventListener('click', function() {
+            user.role = 'Admin'; // Update data
+            render();             // Update view
+            promoteBtn.disabled = true;
+            promoteBtn.textContent = 'Already Admin';
+            promoteBtn.style.backgroundColor = '#6c757d';
+        });
+
+        // Initialize
+        render();
+    </script>
+</body>
+</html>

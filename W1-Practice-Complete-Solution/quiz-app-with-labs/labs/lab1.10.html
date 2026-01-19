@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.10 - The Search Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 400px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            margin: 20px 0;
+        }
+        input {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            width: 300px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        input:focus {
+            border-color: #667eea;
+        }
+        #item-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-top: 20px;
+        }
+        #item-list li {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-size: 18px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .no-results {
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+        }
+        .item-count {
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔍 Search Filter</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Type to search...">
+        </div>
+        <div class="item-count" id="itemCount"></div>
+        <ul id="item-list"></ul>
+    </div>
+
+    <script>
+        // Lab 1.10: The Search Filter
+        // Task:
+        // 1. Data: let items = ["Book", "Pen", "Pencil", "Paper", "Backpack"];
+        // 2. Write a function render(filterText) that receives a filter argument.
+        // 3. Inside the function:
+        //    - Filter the items array so it only contains items that include the filterText.
+        //    - Render the filtered list to the <ul>.
+        // 4. Add an event listener to the input (event type: input or keyup).
+        // 5. On event: Call render(input.value).
+
+        // Solution:
+        
+        // DATA
+        let items = ["Book", "Pen", "Pencil", "Paper", "Backpack", "Notebook", "Eraser", "Ruler", "Marker", "Highlighter"];
+
+        // DOM
+        const itemList = document.querySelector('#item-list');
+        const searchInput = document.querySelector('#searchInput');
+        const itemCount = document.querySelector('#itemCount');
+
+        // RENDER FUNCTION with filter
+        function render(filterText) {
+            // Clear current list
+            itemList.innerHTML = '';
+            
+            // Convert filter text to lowercase for case-insensitive search
+            const filter = filterText.toLowerCase();
+            
+            // Filter the items array
+            const filteredItems = items.filter(function(item) {
+                return item.toLowerCase().includes(filter);
+            });
+            
+            // Update item count
+            itemCount.textContent = `Showing ${filteredItems.length} of ${items.length} items`;
+            
+            // Render filtered items
+            if (filteredItems.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.textContent = 'No items found';
+                itemList.appendChild(noResults);
+            } else {
+                for (let i = 0; i < filteredItems.length; i++) {
+                    const li = document.createElement('li');
+                    li.textContent = filteredItems[i];
+                    itemList.appendChild(li);
+                }
+            }
+        }
+
+        // EVENT LISTENER - fires on every keystroke
+        searchInput.addEventListener('input', function() {
+            render(searchInput.value);
+        });
+
+        // Initialize - display all items
+        render('');
+    </script>
+</body>
+</html>

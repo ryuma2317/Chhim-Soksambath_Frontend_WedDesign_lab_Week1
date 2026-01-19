@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labs Index - W1 Practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .lab-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .lab-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+        .lab-card p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .section-title {
+            color: #764ba2;
+            font-size: 24px;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #764ba2;
+        }
+        .quiz-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .quiz-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        .quiz-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(40, 167, 69, 0.4);
+        }
+        .description {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 W1 Practice - Labs & Quiz App</h1>
+        <p class="subtitle">JavaScript Revision and Data to View</p>
+        
+        <div class="description">
+            <strong>Learning Objectives:</strong>
+            <ul>
+                <li>Understand separation of concerns (Data, View, Logic)</li>
+                <li>State management using JS variables</li>
+                <li>Navigation and CRUD operations</li>
+                <li>Dynamic DOM manipulation</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">📚 Practice Labs (1.1 - 1.10)</h2>
+        
+        <div class="lab-grid">
+            <a href="lab1.1.html" class="lab-card">
+                <h3>Lab 1.1</h3>
+                <p>The Selector Check - Basic DOM selection and events</p>
+            </a>
+            
+            <a href="lab1.2.html" class="lab-card">
+                <h3>Lab 1.2</h3>
+                <p>Style Manipulation - Toggle background colors</p>
+            </a>
+            
+            <a href="lab1.3.html" class="lab-card">
+                <h3>Lab 1.3</h3>
+                <p>Input Handling - Get and validate user input</p>
+            </a>
+            
+            <a href="lab1.4.html" class="lab-card">
+                <h3>Lab 1.4</h3>
+                <p>The Counter - Data-driven UI updates</p>
+            </a>
+            
+            <a href="lab1.5.html" class="lab-card">
+                <h3>Lab 1.5</h3>
+                <p>The Light Switch - Boolean logic and rendering</p>
+            </a>
+            
+            <a href="lab1.6.html" class="lab-card">
+                <h3>Lab 1.6</h3>
+                <p>Simple Object Rendering - Working with objects</p>
+            </a>
+            
+            <a href="lab1.7.html" class="lab-card">
+                <h3>Lab 1.7</h3>
+                <p>Rendering a List - Static array rendering</p>
+            </a>
+            
+            <a href="lab1.8.html" class="lab-card">
+                <h3>Lab 1.8</h3>
+                <p>Adding to a List - Dynamic list updates</p>
+            </a>
+            
+            <a href="lab1.9.html" class="lab-card">
+                <h3>Lab 1.9</h3>
+                <p>Smart List - Objects with conditional styling</p>
+            </a>
+            
+            <a href="lab1.10.html" class="lab-card">
+                <h3>Lab 1.10</h3>
+                <p>The Search Filter - Array filtering in real-time</p>
+            </a>
+        </div>
+
+        <h2 class="section-title">🎮 Quiz App (Main Project)</h2>
+        
+        <div class="quiz-section">
+            <p style="margin-bottom: 20px; color: #333;">
+                <strong>Complete Quiz Application with Player and Editor modes</strong>
+            </p>
+            <a href="../index.html" class="quiz-link">Go to Quiz App</a>
+            <br>
+            <a href="../play.html" class="quiz-link">Play Quiz</a>
+            <a href="../edit.html" class="quiz-link">Edit Questions</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.5 - The Light Switch</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+        }
+        #box {
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin: 20px auto;
+            transition: all 0.3s ease;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="box"></div>
+        <button id="toggleBtn">Toggle Light</button>
+    </div>
+
+    <script>
+        // Lab 1.5: The Light Switch (Boolean Logic)
+        // Todo:
+        // 1. Create a variable let isLightOn = true;.
+        // 2. Create a render() function:
+        //    - If isLightOn is true: set box background to white, text to "Lights are ON".
+        //    - If isLightOn is false: set box background to black, text to "Lights are OFF".
+        // 3. On button click: toggle the variable (isLightOn = !isLightOn) and call render().
+
+        // Solution:
+        
+        // DATA
+        let isLightOn = true;
+
+        // DOM
+        const box = document.querySelector('#box');
+        const toggleBtn = document.querySelector('#toggleBtn');
+
+        // RENDER FUNCTION
+        function render() {
+            if (isLightOn) {
+                box.style.backgroundColor = 'white';
+                box.style.color = 'black';
+                box.textContent = 'Lights are ON';
+                box.style.border = '2px solid #ddd';
+            } else {
+                box.style.backgroundColor = 'black';
+                box.style.color = 'white';
+                box.textContent = 'Lights are OFF';
+                box.style.border = '2px solid #333';
+            }
+        }
+
+        // EVENT LISTENER
+        toggleBtn.addEventListener('click', function() {
+            isLightOn = !isLightOn; // Toggle boolean
+            render();                // Update view
+        });
+
+        // Initialize
+        render();
+    </script>
+</body>
+</html>

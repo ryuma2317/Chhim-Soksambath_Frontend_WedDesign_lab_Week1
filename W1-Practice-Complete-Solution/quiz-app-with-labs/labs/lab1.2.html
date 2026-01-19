@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1.2 - Style Manipulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+        }
+        #box {
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="box">Box</div>
+        <button id="toggleBtn">Toggle Color</button>
+    </div>
+
+    <script>
+        // Lab 1.2: Style Manipulation
+        // Todo:
+        // 1. When the button is clicked, change the background color of the box to "red".
+        // 2. Make it toggle. If it is red, turn it back to blue, and vice versa.
+
+        // Solution:
+        const box = document.querySelector('#box');
+        const toggleBtn = document.querySelector('#toggleBtn');
+
+        toggleBtn.addEventListener('click', function() {
+            if (box.style.backgroundColor === 'red') {
+                box.style.backgroundColor = 'blue';
+            } else {
+                box.style.backgroundColor = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

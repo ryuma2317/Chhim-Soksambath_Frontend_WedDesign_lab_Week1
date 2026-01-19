@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Quiz</title>
+    <link rel="stylesheet" href="../style.css">
+    <script defer src="data.js"></script>
+    <script defer src="edit.js"></script>
+</head>
+<body>
+    <nav class="menu">
+        <a href="../play/play.html" class="menu-item">Play</a>
+        <a href="../edit/edit.html" class="menu-item active">Edit</a>
+    </nav>
+
+    <div class="container">
+        <h1>Quiz Editor</h1>
+        <button id="addQuestionBtn" class="btn-primary">Add New Question</button>
+        <div id="questionList"></div>
+    </div>
+    <div id="questionDialog" class="dialog" style="display: none;">
+        <div class="dialog-content">
+            <h2 id="dialogTitle">Edit Question</h2>
+            <form id="questionForm">
+                <label for="questionTitle">Question:</label>
+                <input type="text" id="questionTitle" required>
+
+                <label for="choiceA">Choice A:</label>
+                <input type="text" id="choiceA" required>
+
+                <label for="choiceB">Choice B:</label>
+                <input type="text" id="choiceB" required>
+
+                <label for="choiceC">Choice C:</label>
+                <input type="text" id="choiceC" required>
+
+                <label for="choiceD">Choice D:</label>
+                <input type="text" id="choiceD" required>
+
+                <label for="correctAnswer">Correct Answer:</label>
+                <select id="correctAnswer" required>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+
+                <div class="dialog-buttons">
+                    <button type="submit" class="btn-primary">Save</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
